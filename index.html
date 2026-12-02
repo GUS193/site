@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensagens - Estilo Instagram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1000px;
+            height: 90vh;
+            max-height: 800px;
+            background: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Barra Lateral — Conversas */
+        .sidebar {
+            width: 320px;
+            border-right: 1px solid #dbdbdb;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 16px;
+            border-bottom: 1px solid #dbdbdb;
+            text-align: center;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .search-box {
+            padding: 12px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 12px;
+            background: #efefef;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .conversas-lista {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .conversa-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .conversa-item:hover, .conversa-item.ativa {
+            background: #f0f0f0;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .conversa-info {
+            flex: 1;
+        }
+
+        .nome-usuario {
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .ultima-mensagem {
+            font-size: 12px;
+            color: #8e8e8e;
+        }
+
+        /* Área do Chat */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 16px;
+            border-bottom: 1px solid #dbdbdb;
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-header .avatar {
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            margin-right: 12px;
+        }
+
+        .chat-header .nome {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .mensagens-container {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #fafafa;
+        }
+
+        .mensagem {
+            margin-bottom: 12px;
+            display: flex;
+            max-width: 70%;
+        }
+
+        .mensagem.recebida {
+            justify-content: flex-start;
+        }
+
+        .mensagem.enviada {
+            justify-content: flex-end;
+            margin-left: auto;
+        }
+
+        .bolha {
+            padding: 10px 16px;
+            border-radius: 22px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .mensagem.recebida .bolha {
+            background: #efefef;
+            border-bottom-left-radius: 4px;
+        }
+
+        .mensagem.enviada .bolha {
+            background: #0095f6;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        /* Caixa de Envio */
+        .enviar-container {
+            padding: 16px;
+            border-top: 1px solid #dbdbdb;
+            display: flex;
+            gap: 10px;
+        }
+
+        .enviar-container input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #dbdbdb;
+            border-radius: 24px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .enviar-container button {
+            padding: 12px 24px;
+            background: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .enviar-container button:hover {
+            background: #0085e0;
+        }
+
+        /* Responsivo */
+        @media (max-width: 640px) {
+            .sidebar {
+                width: 260px;
+            }
+            .app-container {
+                height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Barra Lateral -->
+        <div class="sidebar">
+            <div class="sidebar-header">💬 Mensagens</div>
+            <div class="search-box">
+                <input type="text" placeholder="Pesquisar...">
+            </div>
+            <div class="conversas-lista" id="listaConversas">
+                <div class="conversa-item ativa" onclick="abrirConversa(this, 'Maria')">
+                    <div class="avatar">👩</div>
+                    <div class="conversa-info">
+                        <div class="nome-usuario">Maria_Silva</div>
+                        <div class="ultima-mensagem">Oi, tudo bem? 😊</div>
+                    </div>
+                </div>
+                <div class="conversa-item" onclick="abrirConversa(this, 'João')">
+                    <div class="avatar">👨</div>
+                    <div class="conversa-info">
+                        <div class="nome-usuario">Joao_Gamer</div>
+                        <div class="ultima-mensagem">Vai jogar hoje?</div>
+                    </div>
+                </div>
+                <div class="conversa-item" onclick="abrirConversa(this, 'Ana')">
+                    <div class="avatar">👧</div>
+                    <div class="conversa-info">
+                        <div class="nome-usuario">Ana_Fotos</div>
+                        <div class="ultima-mensagem">Mandei as fotos!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área do Chat -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <div class="avatar" id="avatarChat">👩</div>
+                <div class="nome" id="nomeChat">Maria_Silva</div>
+            </div>
+
+            <div class="mensagens-container" id="caixaMensagens">
+                <!-- Mensagens vão aqui -->
+                <div class="mensagem recebida">
+                    <div class="bolha">Oi! Tudo bem contigo? 😊</div>
+                </div>
+                <div class="mensagem enviada">
+                    <div class="bolha">Tudo ótimo! E com você?</div>
+                </div>
+                <div class="mensagem recebida">
+                    <div class="bolha">Tudo bem também! Que bom 😄</div>
+                </div>
+            </div>
+
+            <div class="enviar-container">
+                <input type="text" id="campoMensagem" placeholder="Escreva uma mensagem..." onkeypress="if(event.key === 'Enter') enviarMensagem()">
+                <button onclick="enviarMensagem()">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Respostas automáticas de exemplo
+        const respostas = {
+            'Maria': ['Que legal! 😊', 'Estou com saudades', 'Vamos sair hoje?', 'Boa ideia! ✨'],
+            'João': ['Claro que sim!', 'Que horas?', 'Beleza, até lá! 👊', 'Pode deixar!'],
+            'Ana': ['Uau, lindas demais! 📸', 'Muito obrigada!', 'Arrasou!', 'Amei essas! ❤️']
+        };
+
+        let usuarioAtual = 'Maria';
+        let respostaIndex = 0;
+
+        function abrirConversa(elemento, nome) {
+            // Ativa a conversa selecionada
+            document.querySelectorAll('.conversa-item').forEach(c => c.classList.remove('ativa'));
+            elemento.classList.add('ativa');
+            
+            // Atualiza cabeçalho
+            usuarioAtual = nome;
+            document.getElementById('nomeChat').textContent = nome + '_Exemplo';
+            const icones = {'Maria': '👩', 'João': '👨', 'Ana': '👧'};
+            document.getElementById('avatarChat').textContent = icones[nome] || '👤';
+            
+            // Limpa mensagens
+            document.getElementById('caixaMensagens').innerHTML = '';
+            respostaIndex = 0;
+        }
+
+        function enviarMensagem() {
+            const campo = document.getElementById('campoMensagem');
+            const texto = campo.value.trim();
+            
+            if (!texto) return;
+
+            const caixa = document.getElementById('caixaMensagens');
+            
+            // Adiciona mensagem enviada
+            const msgEnviada = document.createElement('div');
+            msgEnviada.className = 'mensagem enviada';
+            msgEnviada.innerHTML = `<div class="bolha">${texto}</div>`;
+            caixa.appendChild(msgEnviada);
+
+            // Atualiza última mensagem na lista
+            const conversas = document.querySelectorAll('.conversa-item');
+            conversas.forEach(c => {
+                if(c.querySelector('.nome-usuario').textContent.startsWith(usuarioAtual)) {
+                    c.querySelector('.ultima-mensagem').textContent = texto;
+                }
+            });
+
+            campo.value = '';
+
+            // Resposta automática após 1 segundo
+            setTimeout(() => {
+                const listaRespostas = respostas[usuarioAtual] || ['Ok! ✅'];
+                const resposta = listaRespostas[respostaIndex % listaRespostas.length];
+                respostaIndex++;
+
+                const msgRecebida = document.createElement('div');
+                msgRecebida.className = 'mensagem recebida';
+                msgRecebida.innerHTML = `<div class="bolha">${resposta}</div>`;
+                caixa.appendChild(msgRecebida);
+
+                // Atualiza última mensagem recebida
+                conversas.forEach(c => {
+                    if(c.querySelector('.nome-usuario').textContent.startsWith(usuarioAtual)) {
+                        c.querySelector('.ultima-mensagem').textContent = resposta;
+                    }
+                });
+
+                // Rola para baixo
+                caixa.scrollTop = caixa.scrollHeight;
+            }, 1000);
+
+            caixa.scrollTop = caixa.scrollHeight;
+        }
+    </script>
+</body>
+</html>
